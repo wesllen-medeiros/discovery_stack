@@ -1,0 +1,4 @@
+10 3 * * * sh /opt/discovery_stack/restart_clickhouse.sh >> /opt/discovery_stack/restart_clickhouse.log 2>&1
+15 3 * * * sh /opt/discovery_stack/restart_airflow.sh >> /opt/discovery_stack/restart_airflow.log 2>&1
+20 3 * * * sh /opt/discovery_stack/restart_superset.sh >> /opt/discovery_stack/restart_superset.log 2>&1
+25 3 * * * sh /opt/discovery_stack/restart_nginx.sh >> /opt/discovery_stack/restart_nginx.log 2>&1

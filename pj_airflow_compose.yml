@@ -1,0 +1,179 @@
+version: '3'
+x-airflow-common: &x-airflow-common
+  environment:
+    - LOAD_EX=n
+    - AIRFLOW__CORE__EXECUTOR=CeleryExecutor
+    - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://db_admin:${DB_PASSWORD}@discovery_airflow_postgres/airflow_db
+    - AIRFLOW__CELERY__RESULT_BACKEND=db+postgresql://db_admin:${DB_PASSWORD}@discovery_airflow_postgres/airflow_db
+    - AIRFLOW__CELERY__BROKER_URL=redis://:${DB_PASSWORD}@discovery_airflow_redis:6379/0
+    - AIRFLOW__WEBSERVER__SECRET_KEY=${AIRFLOW_SECRET_KEY}
+    - AIRFLOW__WEBSERVER__EXPOSE_CONFIG=True
+    - AIRFLOW__WEBSERVER__BASE_URL=http://localhost:8080
+    - AIRFLOW__WEBSERVER__WEB_SERVER_HOST=0.0.0.0
+    - AIRFLOW__CORE__TEST_CONNECTION=Enabled
+    - AIRFLOW__CORE__PARALLELISM=32
+    # - AIRFLOW_CORE_PARALLELISM=5
+    # - AIRFLOW_CORE_DAG_CONCURRENCY=5
+    - AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG=32
+    - AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG=1
+    - AIRFLOW__CORE__FERNET_KEY=${AIRFLOW_FERNET_KEY}
+    - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=True
+    - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    - AIRFLOW__API__AUTH_BACKEND=airflow.api.auth.backend.basic_auth
+    - AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL=5
+    - AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL=20
+
+    - AIRFLOW__API__AUTH_BACKENDS=airflow.api.auth.backend.basic_auth
+    - AIRFLOW__API__ACCESS_CONTROL_ALLOW_ORIGINS=*
+    - AIRFLOW__API__ACCESS_CONTROL_ALLOW_HEADERS=origin,content-type,accept,authorization
+    - AIRFLOW__API__ACCESS_CONTROL_ALLOW_METHODS=GET,POST,DELETE,OPTIONS
+
+    - AIRFLOW__SMTP__SMTP_HOST=${SMTP_HOST}
+    - AIRFLOW__SMTP__SMTP_STARTTLS=True
+    - AIRFLOW__SMTP__SMTP_SSL=False
+    - AIRFLOW__SMTP__SMTP_USER=${SMTP_USER}
+    - AIRFLOW__SMTP__SMTP_PASSWORD=${SMTP_PASSWORD}
+    - AIRFLOW__SMTP__SMTP_PORT=${SMTP_PORT}
+    - AIRFLOW__SMTP__SMTP_MAIL_FROM=${SMTP_USER}
+
+    - TZ=America/Sao_Paulo
+
+    # - _PIP_ADDITIONAL_REQUIREMENTS=${_PIP_ADDITIONAL_REQUIREMENTS:-} ajuste para erro de versão
+    - _PIP_ADDITIONAL_REQUIREMENTS=sqlalchemy<2.0
+    - PYTHONPATH=/opt/airflow:/opt/airflow/common_modules:/opt/airflow/utils:$PYTHONPATH
+  volumes:
+    - ./pj__common/airflow_files/common:/opt/airflow/common_modules
+    - ./pj__common/airflow_files/dags:/opt/airflow/dags
+    - ./pj__common/airflow_files/logs:/opt/airflow/logs
+    - ./pj__common/airflow_files/plugins:/opt/airflow/plugins
+    - ./pj__common/airflow_files/config:/opt/airflow/config
+    - ./pj__common/airflow_files/utils:/opt/airflow/utils
+    - ./pj__common/airflow_files/deactivated_dags:/opt/airflow/deactivated_dags
+    - ./pj__common/airflow_files/internal_files:/internal_files
+
+services:
+
+  discovery_airflow_postgres:
+    container_name: discovery_airflow_postgres
+    image: discovery_postgres
+    restart: always
+    ports:
+      - "5556:5432"
+    environment:
+      POSTGRES_USER: db_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: airflow_db
+    volumes:
+      - ./pj__common/airflow_db:/var/lib/postgresql/data
+    networks:
+      - discovery_network
+
+  discovery_airflow_redis:
+    container_name: discovery_airflow_redis
+    image: discovery_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass ${DB_PASSWORD}
+    networks:
+      - discovery_network
+
+  discovery_airflow_webserver:
+    container_name: discovery_airflow_webserver
+    image: discovery_airflow_20251027
+    <<: *x-airflow-common
+    restart: always
+    ports:
+      - "7999:8080"
+    command: webserver
+    depends_on:
+      - discovery_airflow_postgres
+      - discovery_airflow_redis
+    networks:
+      - discovery_network
+
+  # discovery_airflow_scheduler:
+  #   container_name: discovery_airflow_scheduler
+  #   image: discovery_airflow_20251027
+  #   <<: *x-airflow-common
+  #   restart: always
+  #   depends_on:
+  #     - discovery_airflow_webserver
+  #     - discovery_airflow_redis
+  #     - discovery_airflow_postgres
+  #   command: scheduler
+  #   networks:
+  #     - discovery_network
+
+  discovery_airflow_scheduler:
+    container_name: discovery_airflow_scheduler
+    image: discovery_airflow_20251027
+    <<: *x-airflow-common
+    restart: always
+    # 🔻 usa a netns do OpenVPN (híbrido via split-tunnel)
+    network_mode: "container:discovery_openvpn"
+    depends_on:
+      - discovery_airflow_webserver
+      - discovery_airflow_redis
+      - discovery_airflow_postgres
+    command: scheduler
+    # (não declare 'networks:'
+
+  # discovery_airflow_worker:
+  #   container_name: discovery_airflow_worker
+  #   image: discovery_airflow
+  #   <<: *x-airflow-common
+  #   restart: always
+  #   depends_on:
+  #     - discovery_airflow_webserver
+  #     - discovery_airflow_redis
+  #     - discovery_airflow_postgres
+  #     - discovery_airflow_scheduler
+  #   command: celery worker
+  #   networks:
+  #     - discovery_network
+
+  discovery_airflow_worker:
+    container_name: discovery_airflow_worker
+    image: discovery_airflow_20251027
+    <<: *x-airflow-common
+    restart: always
+    network_mode: "container:discovery_openvpn"
+    depends_on:
+      - discovery_airflow_webserver
+      - discovery_airflow_redis
+      - discovery_airflow_postgres
+      - discovery_airflow_scheduler
+    command: celery worker
+
+  discovery_airflow_triggerer:
+    container_name: discovery_airflow_triggerer
+    image: discovery_airflow_20251027
+    <<: *x-airflow-common
+    restart: always
+    depends_on:
+      - discovery_airflow_webserver
+      - discovery_airflow_redis
+      - discovery_airflow_postgres
+      - discovery_airflow_scheduler
+      - discovery_airflow_worker
+    command: triggerer
+    networks:
+      - discovery_network
+
+  # discovery_airflow_setup:
+  #   container_name: discovery_airflow_setup
+  #   image: discovery_airflow_20251027
+  #   <<: *x-airflow-common
+  #   depends_on:
+  #     - discovery_airflow_redis
+  #     - discovery_airflow_postgres
+  #   entrypoint: /bin/bash -c "airflow db init && airflow users create --username admin --password ${DB_PASSWORD} --firstname Maxipas --lastname Admin --role Admin --email teste@teste.com.br"
+  #   networks:
+  #     - discovery_network
+
+
+networks:
+  discovery_network:
+    name: discovery_network
+    external: true

@@ -1,0 +1,138 @@
+version: '3'
+services:
+  discovery_superset_postgres:
+    container_name: discovery_superset_postgres
+    image: discovery_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: db_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: superset_db
+    ports:
+      - 5555:5432
+    volumes:
+      - ./pj__common/superset_db:/var/lib/postgresql/data
+    networks:
+      - discovery_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U db_admin -d superset_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  discovery_superset_redis:
+    container_name: discovery_superset_redis
+    image: discovery_redis
+    restart: always
+    ports:
+      - "6380:6380"
+    volumes:
+      - ./pj__common/superset_redis:/data
+    command: redis-server --port 6380 --requirepass ${DB_PASSWORD}
+    networks:
+      - discovery_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "6380", "-a", "${DB_PASSWORD}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  discovery_superset:
+    image: discovery_superset_412
+    container_name: discovery_superset
+    command: superset run -p 8088 --with-threads --reload --debugger --host=0.0.0.0
+    user: "root"
+    restart: always
+    ports:
+      - 7998:8088
+    volumes:
+      - ./pj__common/superset_assets:/app/superset/static/uploads
+      - ./pj__common/superset_custom:/app/superset/static/custom
+    environment:
+      - SUPERSET_CONFIG_PATH=/app/superset/static/uploads/superset_config.py
+    depends_on:
+      discovery_superset_postgres:
+        condition: service_healthy
+      discovery_superset_redis:
+        condition: service_healthy
+    networks:
+      - discovery_network
+
+  discovery_superset_sicredi:
+    image: discovery_superset_412_sicredi
+    container_name: discovery_superset_sicredi
+    command: superset run -p 8088 --with-threads --reload --debugger --host=0.0.0.0
+    user: "root"
+    restart: always
+    ports:
+      - 7997:8088
+    volumes:
+      - ./pj__common/superset_assets:/app/superset/static/uploads
+    environment:
+      - SUPERSET_SECRET_KEY=${SUPERSET_SECRET_KEY}
+    depends_on:
+      discovery_superset_postgres:
+        condition: service_healthy
+      discovery_superset_redis:
+        condition: service_healthy
+    networks:
+      - discovery_network
+
+  # # ------ NOVOS SERVIÇOS: celery worker e celery beat ------
+  # discovery_superset_worker:
+  #   image: discovery_superset_412
+  #   container_name: discovery_superset_worker
+  #   # Comando para iniciar o worker:
+  #   user: "superset"
+  #   command: >
+  #     celery --app=superset.tasks.celery_app:app worker
+  #     --pool=prefork
+  #     --concurrency=4
+  #     -Ofair
+  #   depends_on:
+  #     discovery_superset_postgres:
+  #       condition: service_healthy
+  #     discovery_superset_redis:
+  #       condition: service_healthy
+  #   networks:
+  #     - discovery_network
+  #   restart: always
+
+  # discovery_superset_beat:
+  #   image: discovery_superset_412
+  #   container_name: discovery_superset_beat
+  #   user: "superset"  # Para garantir que rode como o usuário superset
+  #   command: >
+  #     celery --app=superset.tasks.celery_app:app beat
+  #     --pidfile=""
+  #     -s /tmp/celerybeat/celerybeat-schedule
+  #   environment:
+  #     SUPERSET_ENV: production
+  #   depends_on:
+  #     discovery_superset_postgres:
+  #       condition: service_healthy
+  #     discovery_superset_redis:
+  #       condition: service_healthy
+  #   networks:
+  #     - discovery_network
+  #   restart: always
+
+  # discovery_superset_setup:
+  #   image: discovery_superset_412
+  #   container_name: discovery_superset_setup
+  #   command: >
+  #     /bin/sh -c "superset db upgrade &&
+  #                 superset fab create-admin --username admin --password ${DB_PASSWORD} --firstname Maxipas --lastname ADMIN --email teste@teste.com.br &&
+  #                 superset init"
+  #   depends_on:
+  #     discovery_superset_postgres:
+  #       condition: service_healthy
+  #     discovery_superset_redis:
+  #       condition: service_healthy
+  #   networks:
+  #     - discovery_network
+
+networks:
+  discovery_network:
+    name: discovery_network
+    external: true

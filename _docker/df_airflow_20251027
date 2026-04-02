@@ -1,0 +1,106 @@
+# df_airflow_20251027
+FROM apache/airflow:2.10.1-python3.11
+
+USER root
+
+# Locale pt_BR
+RUN sed -i '/pt_BR.UTF-8/s/^# //g' /etc/locale.gen && locale-gen
+ENV LANG=pt_BR.UTF-8 \
+    LANGUAGE=pt_BR:pt \
+    LC_ALL=pt_BR.UTF-8
+
+# Dependências base
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libaio1 libaio-dev unzip smbclient gcc g++ gnupg ca-certificates \
+    unixodbc unixodbc-dev wget curl \
+ && rm -rf /var/lib/apt/lists/*
+
+# ----------------------------
+# Chromium + Driver
+# ----------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    chromium \
+    chromium-driver \
+    fonts-liberation libnss3 libatk-bridge2.0-0 libgtk-3-0 libgbm1 \
+    libxshmfence1 libasound2 \
+ && rm -rf /var/lib/apt/lists/*
+ 
+# Oracle Instant Client
+RUN wget -q https://download.oracle.com/otn_software/linux/instantclient/213000/instantclient-basiclite-linux.x64-21.3.0.0.0.zip \
+ && unzip instantclient-basiclite-linux.x64-21.3.0.0.0.zip -d /opt/ \
+ && rm instantclient-basiclite-linux.x64-21.3.0.0.0.zip \
+ && echo /opt/instantclient_21_3 > /etc/ld.so.conf.d/oracle-instantclient.conf \
+ && ldconfig
+ENV LD_LIBRARY_PATH=/opt/instantclient_21_3:$LD_LIBRARY_PATH \
+    ORACLE_HOME=/opt/instantclient_21_3
+
+# Repo Microsoft (Debian 12 / bookworm) + msodbcsql18 — limpeza total e registro único
+RUN set -eux; \
+  # Remova QUALQUER referência prévia ao packages.microsoft.com em todas as fontes
+  find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) -print0 \
+    | xargs -0 -r sed -i '/packages\.microsoft\.com/d'; \
+  # Apague arquivos comuns desse repo se existirem
+  rm -f \
+    /etc/apt/sources.list.d/microsoft-prod.list \
+    /etc/apt/sources.list.d/mssql-release.list \
+    /etc/apt/sources.list.d/azure-cli.list \
+    /etc/apt/trusted.gpg.d/microsoft.gpg \
+    /etc/apt/trusted.gpg.d/microsoft-prod.gpg \
+    /usr/share/keyrings/microsoft-prod.gpg \
+  || true; \
+  # Recarrega índices sem os repos Microsoft
+  apt-get update; \
+  # Reinstala chave e repo com o MESMO signed-by
+  curl -fsSL https://packages.microsoft.com/keys/microsoft.asc \
+    | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg; \
+  echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/debian/12/prod bookworm main' \
+    > /etc/apt/sources.list.d/microsoft-prod.list; \
+  apt-get update; \
+  ACCEPT_EULA=Y apt-get install -y --no-install-recommends msodbcsql18; \
+  rm -rf /var/lib/apt/lists/*
+
+
+# Firebird utils (opcional)
+RUN apt-get update && apt-get install -y --no-install-recommends firebird3.0-utils \
+ && rm -rf /var/lib/apt/lists/*
+ENV LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/firebird/3.0/:$LD_LIBRARY_PATH
+
+# Volta pro usuário airflow e instala libs Python
+# ... (seus passos anteriores iguais)
+USER airflow
+
+ARG AIRFLOW_VERSION=2.10.1
+ARG PY_VERSION=3.11
+ARG CONSTRAINT_URL="https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PY_VERSION}.txt"
+
+# Instale SOMENTE o que você realmente precisa, sempre com constraints
+# (Removi google-cloud-orchestration-airflow e airflow-provider-sap-hana por ora)
+# RUN pip install --no-cache-dir --constraint "${CONSTRAINT_URL}" \
+#     pandas openpyxl pyarrow scikit-learn \
+#     pymongo unidecode \
+#     apache-airflow-providers-microsoft-mssql \
+#     apache-airflow-providers-oracle cx_Oracle oracledb \
+#     mlxtend openmeteo-requests requests-cache retry-requests astral holidays statsmodels \
+#     pydruid apache-airflow-providers-apache-druid google googlemaps duckdb \
+#     clickhouse-driver certifi \
+#     apache-airflow-providers-common-sql sqlalchemy-firebird firebirdsql xlrd fdb \
+#     sqlalchemy-hana hdbcli sshtunnel \
+#     xmltodict wordninja smbprotocol
+RUN pip install --no-cache-dir --constraint "${CONSTRAINT_URL}" \
+    apache-airflow-providers-microsoft-mssql \
+    # apache-airflow-providers-oracle \
+    apache-airflow-providers-common-sql
+
+RUN pip install --no-cache-dir \
+    openpyxl pyarrow scikit-learn \
+    pymongo unidecode \
+    mlxtend openmeteo-requests requests-cache retry-requests \
+    astral holidays statsmodels \
+    googlemaps duckdb \
+    clickhouse-driver certifi \
+    sqlalchemy-firebird firebirdsql xlrd fdb \
+    sqlalchemy-hana hdbcli sshtunnel \
+    xmltodict wordninja smbprotocol
+
+
+

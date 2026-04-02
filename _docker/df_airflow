@@ -1,0 +1,106 @@
+FROM apache/airflow:2.10.1
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libaio1 \
+        libaio-dev \
+        wget \
+        unzip \
+        smbclient \
+        locales \
+        gcc \
+        g++ \
+        && apt-get clean \
+        && rm -rf /var/lib/apt/lists/*
+RUN sed -i '/pt_BR.UTF-8/s/^# //g' /etc/locale.gen && \
+    locale-gen
+ENV LANG pt_BR.UTF-8  
+ENV LANGUAGE pt_BR:pt  
+ENV LC_ALL pt_BR.UTF-8 
+RUN wget https://download.oracle.com/otn_software/linux/instantclient/213000/instantclient-basiclite-linux.x64-21.3.0.0.0.zip \
+    && unzip instantclient-basiclite-linux.x64-21.3.0.0.0.zip -d /opt/ \
+    && rm instantclient-basiclite-linux.x64-21.3.0.0.0.zip \
+    && echo /opt/instantclient_21_3 > /etc/ld.so.conf.d/oracle-instantclient.conf \
+    && ldconfig
+ENV LD_LIBRARY_PATH=/opt/instantclient_21_3:$LD_LIBRARY_PATH
+ENV ORACLE_HOME=/opt/instantclient_21_3
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        gnupg \
+        unixodbc \
+        unixodbc-dev \
+        && curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - \
+        && curl https://packages.microsoft.com/config/debian/10/prod.list > /etc/apt/sources.list.d/mssql-release.list \
+        && apt-get update \
+        && ACCEPT_EULA=Y apt-get install -y --no-install-recommends msodbcsql17 \
+        && apt-get clean \
+        && rm -rf /var/lib/apt/lists/*
+
+RUN apt-get update && \
+        apt-get install -y wget apt-transport-https software-properties-common && \
+        wget -q https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb && \
+        dpkg -i packages-microsoft-prod.deb && \
+        apt-get update && \
+        apt-get install -y powershell && \
+        pwsh -Command "Install-Module -Name PnP.PowerShell -Scope AllUsers -Force -AllowClobber" &&\
+        apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ----------------------------
+# INSTALAR GOOGLE CHROME
+# ----------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        gnupg \
+        curl \
+        unzip \
+    && curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/googlechrome.gpg \
+    && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/googlechrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" \
+        > /etc/apt/sources.list.d/google-chrome.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends google-chrome-stable \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# ----------------------------
+# INSTALAR CHROMEDRIVER COMPATÍVEL (Chrome for Testing)
+# ----------------------------
+RUN CHROME_VERSION=$(google-chrome --version | awk '{print $3}') && \
+    wget -q https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chromedriver-linux64.zip && \
+    unzip chromedriver-linux64.zip && \
+    mv chromedriver-linux64/chromedriver /usr/local/bin/chromedriver && \
+    chmod +x /usr/local/bin/chromedriver && \
+    rm -rf chromedriver-linux64*
+
+USER airflow
+RUN pip install --upgrade pip
+RUN pip install pyOpenSSL requests[security]
+RUN pip install pandas cryptography openpyxl pyarrow scikit-learn pymongo unidecode xmltodict wordninja smbprotocol
+RUN pip install apache-airflow-providers-microsoft-mssql
+# RUN pip install apache-airflow-providers-oracle
+# RUN pip install cx_Oracle oracledb
+RUN pip install mlxtend
+RUN pip install openmeteo-requests requests-cache retry-requests astral holidays statsmodels requests
+RUN pip install pydruid apache-airflow-providers-apache-druid
+RUN pip install google googlemaps
+RUN pip install duckdb
+RUN pip install clickhouse-driver
+RUN pip install --upgrade certifi
+# RUN pip install --upgrade apache-airflow-providers-postgres
+RUN pip install apache-airflow-providers-common-sql sqlalchemy-firebird firebirdsql
+RUN pip install xlrd
+RUN pip install fdb
+RUN pip install apache-airflow-providers-common-sql
+RUN pip install airflow-provider-sap-hana 
+RUN pip install sqlalchemy-hana hdbcli
+# RUN pip install --upgrade --force-reinstall "sqlalchemy-firebird==2.1" "firebirdsql"
+USER root
+RUN apt-get install -y ca-certificates
+RUN update-ca-certificates --fresh
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    firebird3.0-utils \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+ENV LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/firebird/3.0/:$LD_LIBRARY_PATH
+USER airflow
+
+RUN pip install sshtunnel
+
+# RUN pip install clickhouse-sqlalchemy

@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  discovery_openvpn  :
+    image: discovery_openvpn  
+    container_name: discovery_openvpn  
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      # Monta sua pasta local no /vpn do container (somente leitura)
+      - ./pj__common/openvpn_files:/vpn:ro
+    # Força split-tunnel mesmo que o servidor empurre redirect-gateway
+    command:
+      - openvpn
+      - --config
+      - /vpn/maxipas_novo.ovpn           # ajuste o nome se não for "client.ovpn"
+      - --pull-filter
+      - ignore
+      - redirect-gateway
+    restart: unless-stopped
+    networks:
+      - discovery_network
+    healthcheck:
+      test: ["CMD-SHELL", "ip route get 192.168.1.79 | grep -q 'dev tun0'"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+networks:
+  discovery_network:
+    external: true

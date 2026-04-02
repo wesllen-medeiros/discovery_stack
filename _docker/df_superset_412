@@ -1,0 +1,43 @@
+FROM apache/superset:4.1.2
+USER root
+RUN apt-get update
+RUN apt-get upgrade -y
+RUN apt-get install -y \
+    nano \
+    gcc \
+    libldap2-dev \
+    libsasl2-dev \
+    libssl-dev \
+    # Para webdriver
+    firefox-esr \
+    wget \
+    # ...
+    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && \
+    apt-get install -y firefox-esr wget && \
+    wget -qO- https://github.com/mozilla/geckodriver/releases/download/v0.34.0/geckodriver-v0.34.0-linux64.tar.gz \
+        | tar -xz -C /usr/local/bin && \
+    chmod +x /usr/local/bin/geckodriver
+RUN pip install --upgrade pip && \
+    pip install psycopg2-binary ldap3 python-ldap google clickhouse-connect duckdb gunicorn
+RUN pip install pillow selenium
+RUN pip install --no-cache-dir authlib==1.3.0
+COPY ./config_412.py /app/superset/config.py
+# COPY ./azure_logout.py /app/pythonpath/azure_logout.py
+ENV SUPERSET_SECRET_KEY=asldfgujhqpw9refy1u3209488fyhasiljdvapfshd127036ry90qwygeofh17-0322fh
+ENV SUPERSET_ENV=production
+ENV SUPERSET_LOAD_EXAMPLES=no
+ENV CYPRESS_CONFIG=false
+ENV OVERRIDE_HTTP_HEADERS="{'Content-Security-Policy': \"default-src * 'self' data: blob:; img-src * data: blob: https://*;\"}"
+ENV FLASK_APP=superset
+ENV FLASK_DEBUG=true 
+RUN mkdir -p /tmp/celerybeat && chown superset:superset /tmp/celerybeat
+RUN pip install flask-cors
+COPY ./logo_atlas.png /app/superset/static/assets/images/superset-logo-horiz.png
+COPY ./icon_atlas.png /app/superset/static/assets/images/favicon.png
+# COPY ./pt_BR.json /app/superset-frontend/src/locale/messages/pt_BR.json
+# WORKDIR /app/superset-frontend
+# RUN npm ci && npm run build
+
+
+USER superset

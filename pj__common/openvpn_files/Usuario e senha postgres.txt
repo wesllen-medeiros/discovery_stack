@@ -1,0 +1,4 @@
+Usuario e senha postgres:
+
+usuario: postgres
+senha: UFEWHR6o8r1XLY0seLdjOZY52YYKo4q4

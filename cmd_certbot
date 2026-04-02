@@ -1,0 +1,65 @@
+apt-get update
+
+apt-get install certbot
+
+mkdir -p ./pj__common/nginx_files/airflow.maxipas.com.br
+mkdir -p ./pj__common/nginx_files/atlas.maxipas.com.br
+mkdir -p ./pj__common/nginx_files/atlas.sicredi.maxipas.com.br
+mkdir -p ./pj__common/nginx_files/n8n.maxipas.com.br
+
+dig +short airflow.maxipas.com.br
+dig +short atlas.maxipas.com.br
+dig +short atlas.sicredi.maxipas.com.br
+dig +short n8n.maxipas.com.br
+
+certbot certonly \
+  --standalone \
+  -d airflow.maxipas.com.br \
+  --non-interactive \
+  --agree-tos \
+  --email sistemas9.criciuma@maxipas.com.br
+
+certbot certonly \
+  --standalone \
+  -d atlas.maxipas.com.br \
+  --non-interactive \
+  --agree-tos \
+  --email sistemas9.criciuma@maxipas.com.br
+
+certbot certonly \
+  --standalone \
+  -d atlas.sicredi.maxipas.com.br \
+  --non-interactive \
+  --agree-tos \
+  --email sistemas9.criciuma@maxipas.com.br
+
+certbot certonly \
+  --standalone \
+  -d n8n.maxipas.com.br \
+  --non-interactive \
+  --agree-tos \
+  --email sistemas9.criciuma@maxipas.com.br
+
+cp /etc/letsencrypt/live/airflow.maxipas.com.br/fullchain.pem \
+   ./pj__common/nginx_files/airflow.maxipas.com.br/fullchain.pem
+
+cp /etc/letsencrypt/live/airflow.maxipas.com.br/privkey.pem \
+   ./pj__common/nginx_files/airflow.maxipas.com.br/privkey.pem
+
+cp /etc/letsencrypt/live/atlas.maxipas.com.br//fullchain.pem \
+   ./pj__common/nginx_files/atlas.maxipas.com.br/fullchain.pem
+   
+cp /etc/letsencrypt/live/atlas.maxipas.com.br//privkey.pem \
+   ./pj__common/nginx_files/atlas.maxipas.com.br/privkey.pem
+
+cp /etc/letsencrypt/live/atlas.sicredi.maxipas.com.br/fullchain.pem \
+   ./pj__common/nginx_files/atlas.sicredi.maxipas.com.br/fullchain.pem
+
+cp /etc/letsencrypt/live/atlas.sicredi.maxipas.com.br/privkey.pem \
+   ./pj__common/nginx_files/atlas.sicredi.maxipas.com.br/privkey.pem
+
+cp /etc/letsencrypt/live/n8n.maxipas.com.br/fullchain.pem \
+   ./pj__common/nginx_files/n8n.maxipas.com.br/fullchain.pem
+
+cp /etc/letsencrypt/live/n8n.maxipas.com.br/privkey.pem \
+   ./pj__common/nginx_files/n8n.maxipas.com.br/privkey.pem

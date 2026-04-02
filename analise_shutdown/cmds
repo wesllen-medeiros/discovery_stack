@@ -1,0 +1,11 @@
+# 1) Histórico de desligamento/reboot
+sudo last -x | head > ./last_reboots.txt
+
+# 2) Logs do boot ANTERIOR (antes do último restart)
+sudo journalctl -b -1 -n 200 > ./journal_prevboot.txt
+
+# 3) Mensagens recentes do kernel (OOM, panic, etc.)
+sudo dmesg -T | tail -n 100 > ./dmesg_tail.txt
+
+# 4) Busca por OOM nos logs tradicionais (se existirem)
+sudo grep -i -E 'out of memory|oom|killed process' /var/log/syslog /var/log/messages 2>/dev/null > ./oom_search.txt

@@ -1,0 +1,225 @@
+/var/log/syslog:2025-11-30T00:00:54.529712+00:00 ubuntu kernel: airflow task su invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T00:00:54.530024+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T00:00:54.530024+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T00:00:54.530025+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T00:00:54.530259+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T00:00:54.530444+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope,task=airflow task ru,pid=10403,uid=50000
+/var/log/syslog:2025-11-30T00:00:54.530457+00:00 ubuntu kernel: Out of memory: Killed process 10403 (airflow task ru) total-vm:18293024kB, anon-rss:13903944kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:27908kB oom_score_adj:0
+/var/log/syslog:2025-11-30T00:00:54.596243+00:00 ubuntu systemd[1]: docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T01:00:57.336087+00:00 ubuntu kernel: airflow task ru invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T01:00:57.336348+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T01:00:57.336348+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T01:00:57.336349+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T01:00:57.336386+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T01:00:57.337322+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope,task=airflow task ru,pid=83600,uid=50000
+/var/log/syslog:2025-11-30T01:00:57.337324+00:00 ubuntu kernel: Out of memory: Killed process 83600 (airflow task ru) total-vm:18293028kB, anon-rss:14195712kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:29372kB oom_score_adj:0
+/var/log/syslog:2025-11-30T01:00:57.413935+00:00 ubuntu systemd[1]: docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T02:01:42.548347+00:00 ubuntu kernel: redis-server invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T02:01:42.550304+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T02:01:42.554871+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T02:01:42.554876+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T02:01:42.566669+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T02:01:42.567814+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-fc2356a741e9b01b7c7c7148ab63186603344da5e36b6c240addeefdc5017a52.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope,task=airflow task ru,pid=153685,uid=50000
+/var/log/syslog:2025-11-30T02:01:42.567818+00:00 ubuntu kernel: Out of memory: Killed process 153685 (airflow task ru) total-vm:18293104kB, anon-rss:14186972kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:29040kB oom_score_adj:0
+/var/log/syslog:2025-11-30T02:01:43.604639+00:00 ubuntu systemd[1]: docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T03:01:24.346864+00:00 ubuntu kernel: python3.10 invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T03:01:24.347880+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T03:01:24.347881+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T03:01:24.351327+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T03:01:24.351392+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T03:01:24.351584+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-0bd5cfaac20d940d762224f498f9d858df4bf9f3a7b6ccafe166525b5bf68cfa.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope,task=airflow task ru,pid=222664,uid=50000
+/var/log/syslog:2025-11-30T03:01:24.351585+00:00 ubuntu kernel: Out of memory: Killed process 222664 (airflow task ru) total-vm:18293108kB, anon-rss:14324712kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:29364kB oom_score_adj:0
+/var/log/syslog:2025-11-30T03:01:24.489958+00:00 ubuntu systemd[1]: docker-14bb5c8b8bfd7a4f2c33bad40dd87469f92c85f6c1b3b63c34fe9fce67896541.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T04:02:32.058402+00:00 ubuntu kernel: airflow schedul invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T04:02:32.086804+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T04:02:32.086805+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T04:02:32.086807+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T04:02:32.166700+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T04:02:32.167094+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-cb047966d45eb67aaaa1e1aa84d20999409ea1c4cfcdeac2054591f266cb1061.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=291676,uid=50000
+/var/log/syslog:2025-11-30T04:02:32.167095+00:00 ubuntu kernel: Out of memory: Killed process 291676 (airflow task ru) total-vm:18295660kB, anon-rss:14420892kB, file-rss:528kB, shmem-rss:0kB, UID:50000 pgtables:29236kB oom_score_adj:0
+/var/log/syslog:2025-11-30T04:02:34.173507+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T04:02:38.908886+00:00 ubuntu containerd[747]: time="2025-11-30T04:02:38.447939336Z" level=error msg="publish OOM event" error="context deadline exceeded"
+/var/log/syslog:2025-11-30T05:01:24.196809+00:00 ubuntu kernel: airflow schedul invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T05:01:24.198329+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T05:01:24.198330+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T05:01:24.198331+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T05:01:24.202485+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T05:01:24.202775+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-cb047966d45eb67aaaa1e1aa84d20999409ea1c4cfcdeac2054591f266cb1061.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=356878,uid=50000
+/var/log/syslog:2025-11-30T05:01:24.202776+00:00 ubuntu kernel: Out of memory: Killed process 356878 (airflow task ru) total-vm:18295668kB, anon-rss:14446700kB, file-rss:128kB, shmem-rss:0kB, UID:50000 pgtables:29704kB oom_score_adj:0
+/var/log/syslog:2025-11-30T05:01:24.384218+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T06:01:12.432344+00:00 ubuntu kernel: redis-server invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T06:01:12.432542+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T06:01:12.432543+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T06:01:12.432544+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T06:01:12.432900+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T06:01:12.433148+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-ed658ef4aed4f93978d3da30d15149d6db68641ecec9815264a815fc949cdfd7.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=422323,uid=50000
+/var/log/syslog:2025-11-30T06:01:12.433149+00:00 ubuntu kernel: Out of memory: Killed process 422323 (airflow task ru) total-vm:18295588kB, anon-rss:14197060kB, file-rss:512kB, shmem-rss:0kB, UID:50000 pgtables:28932kB oom_score_adj:0
+/var/log/syslog:2025-11-30T06:01:12.470802+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T07:01:21.695006+00:00 ubuntu kernel: airflow task ru invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T07:01:21.695650+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T07:01:21.695651+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T07:01:21.695653+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T07:01:21.695702+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T07:01:21.695959+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=487971,uid=50000
+/var/log/syslog:2025-11-30T07:01:21.695960+00:00 ubuntu kernel: Out of memory: Killed process 487971 (airflow task ru) total-vm:18295580kB, anon-rss:14206176kB, file-rss:384kB, shmem-rss:0kB, UID:50000 pgtables:29256kB oom_score_adj:0
+/var/log/syslog:2025-11-30T07:01:21.850456+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T08:01:24.827519+00:00 ubuntu kernel: airflow invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T08:01:24.858899+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T08:01:24.874634+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T08:01:24.874643+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T08:01:24.953437+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T08:01:24.988712+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-18cf727256cdffb555b02d4c63ff7e1a18d2eb53365cd0455ceab50cde61e4f4.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=550008,uid=50000
+/var/log/syslog:2025-11-30T08:01:24.988713+00:00 ubuntu kernel: Out of memory: Killed process 550008 (airflow task ru) total-vm:18295584kB, anon-rss:14058744kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:28584kB oom_score_adj:0
+/var/log/syslog:2025-11-30T08:01:25.544219+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T09:01:33.560152+00:00 ubuntu kernel: airflow invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T09:01:33.567523+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T09:01:33.567523+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T09:01:33.567525+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T09:01:33.581368+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T09:01:33.601534+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-18cf727256cdffb555b02d4c63ff7e1a18d2eb53365cd0455ceab50cde61e4f4.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=615144,uid=50000
+/var/log/syslog:2025-11-30T09:01:33.601536+00:00 ubuntu kernel: Out of memory: Killed process 615144 (airflow task ru) total-vm:18295588kB, anon-rss:13734804kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:27352kB oom_score_adj:0
+/var/log/syslog:2025-11-30T09:01:33.957574+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T10:01:07.675177+00:00 ubuntu kernel: postgres invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T10:01:07.680414+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T10:01:07.680414+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T10:01:07.680415+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T10:01:07.687819+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T10:01:07.704561+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-d9f1a48a2dec8b11cac7062ca4820524657b853392269b967917292923155d81.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=682175,uid=50000
+/var/log/syslog:2025-11-30T10:01:07.704563+00:00 ubuntu kernel: Out of memory: Killed process 682175 (airflow task ru) total-vm:18295608kB, anon-rss:14169876kB, file-rss:384kB, shmem-rss:0kB, UID:50000 pgtables:28636kB oom_score_adj:0
+/var/log/syslog:2025-11-30T10:01:08.184836+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T21:31:23.455055+00:00 ubuntu kernel: airflow task ru invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T21:31:23.467551+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T21:31:23.467553+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T21:31:23.467562+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T21:31:23.467643+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T21:31:23.467881+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=5305,uid=50000
+/var/log/syslog:2025-11-30T21:31:23.467881+00:00 ubuntu kernel: Out of memory: Killed process 5305 (airflow task ru) total-vm:18293140kB, anon-rss:13950692kB, file-rss:400kB, shmem-rss:0kB, UID:50000 pgtables:28276kB oom_score_adj:0
+/var/log/syslog:2025-11-30T21:31:23.666366+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T21:32:20.789044+00:00 ubuntu kernel: airflow schedul invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T21:32:20.790301+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T21:32:20.790301+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T21:32:20.790302+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T21:32:20.790340+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T21:32:20.790509+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-cb047966d45eb67aaaa1e1aa84d20999409ea1c4cfcdeac2054591f266cb1061.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=6946,uid=50000
+/var/log/syslog:2025-11-30T21:32:20.790514+00:00 ubuntu kernel: Out of memory: Killed process 6946 (airflow task ru) total-vm:18293248kB, anon-rss:13822144kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:28024kB oom_score_adj:0
+/var/log/syslog:2025-11-30T21:32:20.844663+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T22:01:41.840958+00:00 ubuntu kernel: postgres invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T22:01:41.844984+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T22:01:41.844985+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T22:01:41.844986+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T22:01:41.854533+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T22:01:41.854776+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-d9f1a48a2dec8b11cac7062ca4820524657b853392269b967917292923155d81.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=11839,uid=50000
+/var/log/syslog:2025-11-30T22:01:41.854777+00:00 ubuntu kernel: Out of memory: Killed process 11839 (airflow task ru) total-vm:18293100kB, anon-rss:14180248kB, file-rss:272kB, shmem-rss:0kB, UID:50000 pgtables:29784kB oom_score_adj:0
+/var/log/syslog:2025-11-30T22:01:42.029466+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-11-30T23:01:00.053443+00:00 ubuntu kernel: postgres invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-11-30T23:01:00.054573+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-11-30T23:01:00.054574+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-11-30T23:01:00.054576+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-11-30T23:01:00.056395+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-11-30T23:01:00.056580+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-d9f1a48a2dec8b11cac7062ca4820524657b853392269b967917292923155d81.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=83416,uid=50000
+/var/log/syslog:2025-11-30T23:01:00.056581+00:00 ubuntu kernel: Out of memory: Killed process 83416 (airflow task ru) total-vm:18293096kB, anon-rss:14568836kB, file-rss:384kB, shmem-rss:0kB, UID:50000 pgtables:30168kB oom_score_adj:0
+/var/log/syslog:2025-11-30T23:01:00.274399+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T00:01:14.297996+00:00 ubuntu kernel: airflow task ru invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T00:01:14.410931+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T00:01:14.410931+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T00:01:14.410932+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T00:01:14.420748+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T00:01:14.420924+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=155733,uid=50000
+/var/log/syslog:2025-12-01T00:01:14.420925+00:00 ubuntu kernel: Out of memory: Killed process 155733 (airflow task ru) total-vm:18293100kB, anon-rss:14443532kB, file-rss:384kB, shmem-rss:0kB, UID:50000 pgtables:29732kB oom_score_adj:0
+/var/log/syslog:2025-12-01T00:01:14.606045+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T01:01:34.924365+00:00 ubuntu kernel: redis-server invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T01:01:34.925792+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T01:01:34.925792+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T01:01:34.925793+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T01:01:34.925835+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T01:01:34.926031+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-75c65e1b856b58bf71658fb04933a01cef3b70645dd2935285a43ffbce0cbdfc.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=226821,uid=50000
+/var/log/syslog:2025-12-01T01:01:34.926032+00:00 ubuntu kernel: Out of memory: Killed process 226821 (airflow task ru) total-vm:18293100kB, anon-rss:14558956kB, file-rss:384kB, shmem-rss:0kB, UID:50000 pgtables:29884kB oom_score_adj:0
+/var/log/syslog:2025-12-01T01:01:35.254893+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T02:01:29.566922+00:00 ubuntu kernel: airflow invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T02:01:29.569035+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T02:01:29.569035+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T02:01:29.569037+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T02:01:29.571972+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T02:01:29.573222+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-18cf727256cdffb555b02d4c63ff7e1a18d2eb53365cd0455ceab50cde61e4f4.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=296599,uid=50000
+/var/log/syslog:2025-12-01T02:01:29.573223+00:00 ubuntu kernel: Out of memory: Killed process 296599 (airflow task ru) total-vm:18293112kB, anon-rss:14387008kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:29324kB oom_score_adj:0
+/var/log/syslog:2025-12-01T02:01:30.727402+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T03:01:06.453358+00:00 ubuntu kernel: airflow task ru invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T03:01:06.459771+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T03:01:06.459772+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T03:01:06.459773+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T03:01:06.472670+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T03:01:06.472861+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope,task=airflow task ru,pid=367016,uid=50000
+/var/log/syslog:2025-12-01T03:01:06.472862+00:00 ubuntu kernel: Out of memory: Killed process 367016 (airflow task ru) total-vm:18293112kB, anon-rss:14318704kB, file-rss:512kB, shmem-rss:0kB, UID:50000 pgtables:29612kB oom_score_adj:0
+/var/log/syslog:2025-12-01T03:01:06.758917+00:00 ubuntu systemd[1]: docker-9374c0f736eae2c32a5d3787b32f6e9df0eb592cfbcde947aadc280063f84c73.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T04:01:12.940727+00:00 ubuntu kernel: python3.10 invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T04:01:12.951531+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T04:01:12.951532+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T04:01:12.951533+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T04:01:12.956644+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T04:01:12.956808+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-cb157a7a1e844a34d0fd27cc921f5f35531bcb53b4db98ac367b0ff7f268c5b5.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=437671,uid=50000
+/var/log/syslog:2025-12-01T04:01:12.956809+00:00 ubuntu kernel: Out of memory: Killed process 437671 (airflow task ru) total-vm:18296608kB, anon-rss:14139520kB, file-rss:400kB, shmem-rss:0kB, UID:50000 pgtables:28572kB oom_score_adj:0
+/var/log/syslog:2025-12-01T04:01:13.226663+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T05:01:05.634268+00:00 ubuntu kernel: airflow schedul invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T05:01:05.634593+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T05:01:05.634594+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T05:01:05.634595+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T05:01:05.634681+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T05:01:05.636062+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-a318c53667c2090663ddad3d01b64aa422a9d1209ff6ce08adf61c01646cf998.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=504289,uid=50000
+/var/log/syslog:2025-12-01T05:01:05.636063+00:00 ubuntu kernel: Out of memory: Killed process 504289 (airflow task ru) total-vm:18296608kB, anon-rss:13918180kB, file-rss:512kB, shmem-rss:0kB, UID:50000 pgtables:29020kB oom_score_adj:0
+/var/log/syslog:2025-12-01T05:01:05.661155+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T06:00:58.880300+00:00 ubuntu kernel: redis-server invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T06:00:58.880868+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T06:00:58.880869+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T06:00:58.880871+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T06:00:58.880926+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T06:00:58.881230+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-ec1e8ecedf609010efd25d9b131e6db14c8120bf84b91a0aed15def9bf4c8b53.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=570361,uid=50000
+/var/log/syslog:2025-12-01T06:00:58.881231+00:00 ubuntu kernel: Out of memory: Killed process 570361 (airflow task ru) total-vm:18296620kB, anon-rss:14245784kB, file-rss:384kB, shmem-rss:0kB, UID:50000 pgtables:28936kB oom_score_adj:0
+/var/log/syslog:2025-12-01T06:00:58.914539+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T07:00:58.112736+00:00 ubuntu kernel: airflow task ru invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T07:00:58.113219+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T07:00:58.113219+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T07:00:58.113221+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T07:00:58.113264+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T07:00:58.114225+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=637141,uid=50000
+/var/log/syslog:2025-12-01T07:00:58.114227+00:00 ubuntu kernel: Out of memory: Killed process 637141 (airflow task ru) total-vm:18296688kB, anon-rss:14039176kB, file-rss:512kB, shmem-rss:0kB, UID:50000 pgtables:28948kB oom_score_adj:0
+/var/log/syslog:2025-12-01T07:00:58.211710+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T08:01:13.618710+00:00 ubuntu kernel: airflow task ru invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T08:01:13.627891+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T08:01:13.627892+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T08:01:13.627893+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T08:01:13.646468+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T08:01:13.646670+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=700758,uid=50000
+/var/log/syslog:2025-12-01T08:01:13.646671+00:00 ubuntu kernel: Out of memory: Killed process 700758 (airflow task ru) total-vm:18296780kB, anon-rss:14388560kB, file-rss:512kB, shmem-rss:0kB, UID:50000 pgtables:28680kB oom_score_adj:0
+/var/log/syslog:2025-12-01T08:01:14.077176+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T09:01:13.026236+00:00 ubuntu kernel: postgres invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T09:01:13.031099+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T09:01:13.031099+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T09:01:13.031100+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T09:01:13.041456+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T09:01:13.046894+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-a04b4511a9f7330df158f955595db73ed29a7c336083ed5e7c0b95558c3a49c9.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=767216,uid=50000
+/var/log/syslog:2025-12-01T09:01:13.046896+00:00 ubuntu kernel: Out of memory: Killed process 767216 (airflow task ru) total-vm:15283340kB, anon-rss:13477572kB, file-rss:256kB, shmem-rss:0kB, UID:50000 pgtables:27008kB oom_score_adj:0
+/var/log/syslog:2025-12-01T09:01:13.376650+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T10:01:05.819819+00:00 ubuntu kernel: airflow schedul invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T10:01:05.821427+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T10:01:05.821430+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T10:01:05.821431+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T10:01:05.821666+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T10:01:05.821834+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-a318c53667c2090663ddad3d01b64aa422a9d1209ff6ce08adf61c01646cf998.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=835652,uid=50000
+/var/log/syslog:2025-12-01T10:01:05.821835+00:00 ubuntu kernel: Out of memory: Killed process 835652 (airflow task ru) total-vm:18296612kB, anon-rss:14193288kB, file-rss:384kB, shmem-rss:0kB, UID:50000 pgtables:28644kB oom_score_adj:0
+/var/log/syslog:2025-12-01T10:01:06.031265+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T11:00:52.372040+00:00 ubuntu kernel: systemd invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T11:00:52.372466+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T11:00:52.372467+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T11:00:52.372468+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T11:00:52.373109+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T11:00:52.373305+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=init.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=902244,uid=50000
+/var/log/syslog:2025-12-01T11:00:52.373311+00:00 ubuntu kernel: Out of memory: Killed process 902244 (airflow task ru) total-vm:18296696kB, anon-rss:13899544kB, file-rss:384kB, shmem-rss:0kB, UID:50000 pgtables:28648kB oom_score_adj:0
+/var/log/syslog:2025-12-01T11:00:52.817243+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.
+/var/log/syslog:2025-12-01T12:00:48.902835+00:00 ubuntu kernel: airflow task su invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+/var/log/syslog:2025-12-01T12:00:48.914674+00:00 ubuntu kernel:  oom_kill_process+0x118/0x280
+/var/log/syslog:2025-12-01T12:00:48.914675+00:00 ubuntu kernel:  ? oom_evaluate_task+0x143/0x1e0
+/var/log/syslog:2025-12-01T12:00:48.936645+00:00 ubuntu kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+/var/log/syslog:2025-12-01T12:00:48.936695+00:00 ubuntu kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+/var/log/syslog:2025-12-01T12:00:48.951748+00:00 ubuntu kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope,task=airflow task ru,pid=969867,uid=50000
+/var/log/syslog:2025-12-01T12:00:48.951749+00:00 ubuntu kernel: Out of memory: Killed process 969867 (airflow task ru) total-vm:14397064kB, anon-rss:12643596kB, file-rss:128kB, shmem-rss:0kB, UID:50000 pgtables:25104kB oom_score_adj:0
+/var/log/syslog:2025-12-01T12:00:49.176229+00:00 ubuntu systemd[1]: docker-731f0639a7094a1485f8bcec78965e3d726eb7d975404ee98ef4236da3d56dc0.scope: A process of this unit has been killed by the OOM killer.

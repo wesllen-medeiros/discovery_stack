@@ -1,0 +1,3 @@
+docker exec -it discovery_airflow_worker bash
+
+ssh -i /internal_files/ssh_key/hml_victor_golombiescki -p 9522 maxipas@192.168.1.79

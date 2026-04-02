@@ -1,0 +1,45 @@
+services:
+
+  discovery_clickhouse:
+    image: discovery_clickhouse
+    container_name: discovery_clickhouse
+    hostname: discovery_clickhouse
+    networks:
+      - discovery_network
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      # - clickhouse_db:/var/lib/clickhouse
+      - ./pj__common/clickhouse_db:/var/lib/clickhouse
+    environment:
+      - CLICKHOUSE_USER=${CLICKHOUSE_USER}
+      - CLICKHOUSE_PASSWORD=${DB_PASSWORD}
+      - CLICKHOUSE_DB=app_database
+    restart: always
+
+  # discovery_clickhouse_teste:
+  #   image: discovery_clickhouse
+  #   container_name: discovery_clickhouse_teste
+  #   hostname: discovery_clickhouse_teste
+  #   networks:
+  #     - discovery_network
+  #   ports:
+  #     - "8124:8123"
+  #     - "9001:9000"
+  #   volumes:
+  #     # - clickhouse_db:/var/lib/clickhouse
+  #     - ./pj__common/clickhouse_db_teste:/var/lib/clickhouse
+  #   environment:
+  #     - CLICKHOUSE_USER=${CLICKHOUSE_USER}
+  #     - CLICKHOUSE_PASSWORD=${DB_PASSWORD}
+  #     - CLICKHOUSE_DB=app_database
+  #   restart: always
+
+networks:
+  discovery_network:
+    external: true
+
+# volumes:
+#   clickhouse_data:
+#     driver: local

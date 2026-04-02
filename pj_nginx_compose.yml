@@ -1,0 +1,30 @@
+version: '3'
+services:
+  discovery_nginx:
+    container_name: discovery_nginx
+    image: discovery_nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Configuração principal
+      - ./pj__common/nginx_files/nginx.conf:/etc/nginx/nginx.conf:ro
+      # Desativa default
+      - /dev/null:/etc/nginx/conf.d/default.conf
+
+      # Certificados para Airflow
+      - ./pj__common/nginx_files/airflow.maxipas.com.br:/etc/nginx/ssl2/airflow.maxipas.com.br:ro
+      # Certificados para Superset/BI
+      - ./pj__common/nginx_files/atlas.maxipas.com.br:/etc/nginx/ssl2/atlas.maxipas.com.br:ro
+      # Certificados para Superset Sicredi/BI
+      - ./pj__common/nginx_files/atlas.sicredi.maxipas.com.br:/etc/nginx/ssl2/atlas.sicredi.maxipas.com.br:ro
+      # Certificados para N8N
+      - ./pj__common/nginx_files/n8n.maxipas.com.br:/etc/nginx/ssl2/n8n.maxipas.com.br:ro
+
+    networks:
+      - discovery_network
+
+networks:
+  discovery_network:
+    external: true

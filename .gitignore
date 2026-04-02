@@ -1,0 +1,30 @@
+# Logs
+*.log
+
+# Credenciais - NUNCA commitar
+.env
+.env.*
+
+# Docker volumes / dados persistentes
+pj__common/airflow_db/
+pj__common/superset_db/
+pj__common/n8n_db/
+pj__common/n8n_data/
+pj__common/clickhouse_db/
+pj__common/superset_redis/
+pj__common/n8n_redis/
+pj__common/airflow_files/logs/
+
+# Temporários
+tmp/
+*.pid
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Sistema
+.DS_Store

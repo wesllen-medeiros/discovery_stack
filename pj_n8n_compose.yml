@@ -1,0 +1,82 @@
+services:
+  discovery_n8n_postgres:
+    container_name: discovery_n8n_postgres
+    image: discovery_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: db_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: n8n_db
+    ports:
+      - "5557:5432"
+    volumes:
+      - ./pj__common/n8n_db:/var/lib/postgresql/data
+    networks:
+      - discovery_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U db_admin -d n8n_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  discovery_n8n_redis:
+    container_name: discovery_n8n_redis
+    image: discovery_redis
+    restart: always
+    ports:
+      - "6381:6381"
+    volumes:
+      - ./pj__common/n8n_redis:/data
+    command: redis-server --port 6381 --requirepass ${DB_PASSWORD}
+    networks:
+      - discovery_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "6381", "-a", "${DB_PASSWORD}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  discovery_n8n:
+    image: discovery_n8n
+    container_name: discovery_n8n
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=discovery_n8n_postgres
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=n8n_db
+      - DB_POSTGRESDB_USER=db_admin
+      - DB_POSTGRESDB_PASSWORD=${DB_PASSWORD}
+      - N8N_HOST=n8n.maxipas.com.br
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - N8N_SECURE_COOKIE=true
+      - REDIS_CLIENT_HOST=discovery_n8n_redis
+      - REDIS_CLIENT_PORT=6381
+      - REDIS_CLIENT_PASSWORD=${DB_PASSWORD}
+      - REDIS_CLIENT_DB=0
+      - N8N_EMAIL_MODE=smtp
+      - N8N_SMTP_HOST=${SMTP_HOST}
+      - N8N_SMTP_PORT=${SMTP_PORT}
+      - N8N_SMTP_USER=${SMTP_USER}
+      - N8N_SMTP_PASSWORD=${SMTP_PASSWORD}
+      - N8N_SMTP_SENDER=${SMTP_USER}
+      - WEBHOOK_URL=https://n8n.maxipas.com.br/
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+      - N8N_EDITOR_BASE_URL=https://n8n.maxipas.com.br
+      - NODE_FUNCTION_ALLOW_BUILTIN=crypto
+    volumes:
+      - ./pj__common/n8n_data:/home/node/.n8n
+    depends_on:
+      discovery_n8n_postgres:
+        condition: service_healthy
+      discovery_n8n_redis:
+        condition: service_healthy
+    networks:
+      - discovery_network
+
+networks:
+  discovery_network:
+    external: true

@@ -1,0 +1,7 @@
+{
+    "host": "discovery_clickhouse",
+    "port": 9000,
+    "user": "db_admin",
+    "password": "zxc321asd654qwe987",
+    "database": "app_database"
+}
