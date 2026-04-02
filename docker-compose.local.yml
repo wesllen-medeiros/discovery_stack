@@ -228,15 +228,18 @@ services:
     networks:
       - discovery_network
     ports:
-      - "8123:8123"
-      - "9000:9000"
+      - "8124:8123"
+      - "9001:9000"
     volumes:
-      - ./pj__common/clickhouse_db:/var/lib/clickhouse
+      - clickhouse_data:/var/lib/clickhouse
     environment:
       - CLICKHOUSE_USER=${CLICKHOUSE_USER}
       - CLICKHOUSE_PASSWORD=${DB_PASSWORD}
       - CLICKHOUSE_DB=app_database
     restart: always
+
+volumes:
+  clickhouse_data:
 
 networks:
   discovery_network:

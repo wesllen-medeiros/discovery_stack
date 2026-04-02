@@ -4,7 +4,7 @@ import numpy as np
 import math
 from ch import ClickhouseSync
 from duon_ssh import ssh_tunnel
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 
 from utils.normalizar_colunas import sanitize_datetime_columns
 from utils.normalizar_colunas import sanitize_boolean_columns
@@ -27,6 +27,12 @@ dag = DAG(
 )
 
 db_name = 'duon_datalake_2'
+
+def read_sql(query, engine):
+    with engine.connect() as conn:
+        result = conn.execute(text(query))
+        return pd.DataFrame(result.fetchall(), columns=result.keys())
+
 # Função auxiliar
 def get_clickhouse_conn():
     ch_info = Variable.get("var_clickhouse_conn", deserialize_json=True)
@@ -59,7 +65,7 @@ def func_sincronizacao_companias():
         query = """
             select * from companies c 
         """
-        df = pd.read_sql_query(query,engine)
+        df = read_sql(query,engine)
     if not ch.table_exists(db_name,tb_name):
         ch.create_table_from_df(db_name,tb_name,df)
         ch.ensure_all_columns_nullable(db_name,tb_name)
@@ -178,7 +184,7 @@ def func_sincronizacao_clientes():
             WHERE 1 = 1
             AND c.deleted_at IS NULL;
         """
-        df = pd.read_sql_query(query,engine)
+        df = read_sql(query,engine)
     if not ch.table_exists(db_name,tb_name):
         ch.create_table_from_df(db_name,tb_name,df)
         ch.ensure_all_columns_nullable(db_name,tb_name)
@@ -220,7 +226,7 @@ def func_sincronizacao_usuarios():
             end as equipe_maxipas
             from users u 
         """
-        df = pd.read_sql_query(query,engine)
+        df = read_sql(query,engine)
     if not ch.table_exists(db_name,tb_name):
         ch.create_table_from_df(db_name,tb_name,df)
         ch.ensure_all_columns_nullable(db_name,tb_name)
@@ -320,7 +326,7 @@ def func_sincronizacao_fornecedores():
             LEFT JOIN paises p ON p.id = e.pais_id
             LEFT JOIN supplier_opening_hours soh ON soh.supplier_id = s.id
         """
-        df = pd.read_sql_query(query,engine)
+        df = read_sql(query,engine)
     if not ch.table_exists(db_name,tb_name):
         ch.create_table_from_df(db_name,tb_name,df)
         ch.ensure_all_columns_nullable(db_name,tb_name)
@@ -361,7 +367,7 @@ def func_sincronizacao_tipo_exame():
                 te.esocial_codigo
             FROM tipo_exames te;
         """
-        df = pd.read_sql_query(query,engine)
+        df = read_sql(query,engine)
     if not ch.table_exists(db_name,tb_name):
         ch.create_table_from_df(db_name,tb_name,df)
         ch.ensure_all_columns_nullable(db_name,tb_name)
@@ -423,7 +429,7 @@ def func_sincronizacao_procedimentos():
                 p.procedimentos_reserva_horario_id
             FROM procedures p;
         """
-        df = pd.read_sql_query(query,engine)
+        df = read_sql(query,engine)
     if not ch.table_exists(db_name,tb_name):
         ch.create_table_from_df(db_name,tb_name,df)
         ch.ensure_all_columns_nullable(db_name,tb_name)
@@ -467,7 +473,7 @@ def func_sincronizacao_status_agendamentos():
             FROM
                 status_agendamento;
         """
-        df = pd.read_sql_query(query,engine)
+        df = read_sql(query,engine)
     if not ch.table_exists(db_name,tb_name):
         ch.create_table_from_df(db_name,tb_name,df)
         ch.ensure_all_columns_nullable(db_name,tb_name)
@@ -574,7 +580,7 @@ def func_sincronizacao_colaboradores():
         engine = create_engine(DB_URL.format(pwd=duon_db_password, port=local_port))
         
         q_contagem = f"{base_query} select count(*) as total_dados from tb"
-        contagem = pd.read_sql_query(q_contagem, engine)
+        contagem = read_sql(q_contagem, engine)
         total = contagem.loc[0, "total_dados"]
         print(f"Total de registros: {total}")
         
@@ -588,9 +594,9 @@ def func_sincronizacao_colaboradores():
             limit {batch_size} offset {offset}
             """
             print(f"Buscando bloco {i+1}/{num_batches} (OFFSET {offset})...")
-            df = pd.read_sql_query(q_page, engine)
+            df = read_sql(q_page, engine)
 
-            treat_cols = ['dt_demissao',]
+            treat_cols = ['dt_demissao', 'data_nascimento']
 
             df = sanitize_datetime_columns(df, treat_cols)
             if not ch.table_exists(db_name,tb_name):
@@ -642,7 +648,7 @@ def func_sincronizacao_agendamentos():
             from
                 agendamentos
         """
-        datas_minima_maxima = pd.read_sql_query(query_datas,engine)
+        datas_minima_maxima = read_sql(query_datas,engine)
         min_data = pd.to_datetime(datas_minima_maxima.loc[0, "minimo_data_criacao"])
         max_data = pd.to_datetime(datas_minima_maxima.loc[0, "maximo_data_criacao"])
 
@@ -755,7 +761,7 @@ def func_sincronizacao_agendamentos():
                 AND EXTRACT(YEAR FROM ag.dt_create) = {row['ano']}
                 AND EXTRACT(MONTH FROM ag.dt_create) = {row['mes']};
             """
-            df = pd.read_sql_query(query,engine)
+            df = read_sql(query,engine)
 
             treat_cols = [
                 'id_prestador',
@@ -842,7 +848,7 @@ def func_sincronizacao_agendamentos_status():
             from
                 agendamento_status
         """
-        datas_minima_maxima = pd.read_sql_query(query_datas,engine)
+        datas_minima_maxima = read_sql(query_datas,engine)
         min_data = pd.to_datetime(datas_minima_maxima.loc[0, "minimo_data_criacao"])
         max_data = pd.to_datetime(datas_minima_maxima.loc[0, "maximo_data_criacao"])
 
@@ -887,7 +893,7 @@ def func_sincronizacao_agendamentos_status():
                     AND EXTRACT(YEAR FROM ag.dt_create) = {ano}
                     AND EXTRACT(MONTH FROM ag.dt_create) = {mes};
             """
-            df = pd.read_sql_query(query,engine)
+            df = read_sql(query,engine)
 
             treat_cols = [
                 'user_id',
@@ -958,7 +964,7 @@ def func_sincronizacao_agendamento_procedimento():
                 MAX(dt_create) AS maximo_data_criacao
             FROM agendamento_procedimento
         """
-        datas_minima_maxima = pd.read_sql_query(query_datas, engine)
+        datas_minima_maxima = read_sql(query_datas, engine)
 
         min_data = pd.to_datetime(datas_minima_maxima.loc[0, "minimo_data_criacao"])
         max_data = pd.to_datetime(datas_minima_maxima.loc[0, "maximo_data_criacao"])
@@ -1019,13 +1025,14 @@ def func_sincronizacao_agendamento_procedimento():
                     AND EXTRACT(MONTH FROM dt_create) = {mes};
             """
 
-            df = pd.read_sql_query(
-                query, engine,
-                parse_dates=[
-                    'data_resultado','data_agendamento','dt_create','dt_update',
-                    'dt_delete','data_ultimo_exame'
-                ]
-            )
+            df = read_sql(query, engine)
+
+            date_cols = [
+                'data_resultado','data_agendamento','dt_create','dt_update',
+                'dt_delete','data_ultimo_exame'
+            ]
+            for col in [c for c in date_cols if c in df.columns]:
+                df[col] = pd.to_datetime(df[col], errors='coerce')
 
             if df.empty:
                 continue
@@ -1087,7 +1094,7 @@ def func_sincronizacao_config_sla():
     ) as local_port:
         engine = create_engine(DB_URL.format(pwd=duon_db_password, port=local_port))
         query = "SELECT * FROM configuracoes_sla cs"
-        df = pd.read_sql_query(query,engine)
+        df = read_sql(query,engine)
     
     if not ch.table_exists(db_name,tb_name):
         ch.create_table_from_df(db_name,tb_name,df)
